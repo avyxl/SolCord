@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#060d08">
-<meta name="description" content="solcord 3.0.6 — 650+ plugins, signed automatic updates, and a merry christmas from the solcord team. Where winter meets discord.">
+<meta name="description" content="solcord 3.1.0 — 650+ plugins, signed automatic updates, and a merry christmas from the solcord team. Where winter meets discord.">
 <link rel="canonical" href="https://solcord.site">
-<title>solcord 3.0.6 — Merry Christmas 🎄</title>
+<title>solcord 3.1.0 — Merry Christmas 🎄</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -65,6 +65,20 @@ header, main, footer {
 .wrap {
   width: min(1020px, calc(100% - 40px));
   margin-inline: auto;
+}
+
+/* Hero two-column layout */
+.hero-layout {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 60px;
+}
+.hero-layout > div:first-child {
+  text-align: left;
+}
+.hero-cta {
+  justify-content: flex-start;
 }
 
 /* Header */
@@ -128,135 +142,6 @@ header {
   gap: 10px;
 }
 
-.audio-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  height: 32px;
-  padding: 0 11px;
-  border-radius: 7px;
-  border: 1px solid var(--border);
-  background: rgba(255, 255, 255, 0.02);
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: var(--muted);
-  transition: border-color 0.2s var(--ease), color 0.2s var(--ease), background 0.2s var(--ease);
-}
-
-.audio-pill:hover {
-  border-color: var(--border-purple);
-  color: var(--text);
-}
-
-.audio-pill.playing {
-  border-color: var(--border-mint);
-  color: var(--mint);
-  background: rgba(230, 57, 70, 0.07);
-}
-
-.eq {
-  display: inline-flex;
-  align-items: flex-end;
-  gap: 2px;
-  height: 11px;
-}
-
-.eq i {
-  display: block;
-  width: 2px;
-  height: 4px;
-  border-radius: 1px;
-  background: currentColor;
-  transition: height 0.2s ease;
-}
-
-.audio-pill.playing .eq i:nth-child(1) { animation: eq-bar 0.7s ease-in-out infinite; }
-.audio-pill.playing .eq i:nth-child(2) { animation: eq-bar 0.55s ease-in-out 0.15s infinite; }
-.audio-pill.playing .eq i:nth-child(3) { animation: eq-bar 0.85s ease-in-out 0.3s infinite; }
-
-@keyframes eq-bar {
-  0%, 100% { height: 3px; }
-  50% { height: 11px; }
-}
-
-.gh-link {
-  color: var(--muted);
-  display: inline-flex;
-  align-items: center;
-  padding: 6px;
-  transition: color 0.2s var(--ease);
-}
-.gh-link:hover { color: var(--text); }
-.gh-link svg { width: 17px; height: 17px; }
-
-/* Buttons */
-.btn {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 9px;
-  height: 40px;
-  padding: 0 18px;
-  border-radius: 8px;
-  font-size: 13px;
-  font-weight: 500;
-  border: 1px solid var(--border);
-  background: var(--surface);
-  color: var(--text);
-  transition: transform 0.25s var(--ease), border-color 0.25s var(--ease), background 0.25s var(--ease), box-shadow 0.25s var(--ease);
-}
-
-.btn:hover {
-  transform: translateY(-1px);
-  border-color: var(--border-purple);
-  background: var(--surface-2);
-  box-shadow: 0 10px 28px -10px rgba(45, 138, 80, 0.35);
-}
-
-.btn:active { transform: translateY(0); }
-
-.btn.primary {
-  background: var(--mint);
-  color: #fff;
-  border-color: var(--mint);
-  font-weight: 600;
-}
-
-.btn.primary:hover {
-  background: #d02030;
-  border-color: #d02030;
-  box-shadow: 0 10px 30px -8px rgba(230, 57, 70, 0.5);
-}
-
-.btn.sm {
-  height: 32px;
-  padding: 0 13px;
-  font-size: 12px;
-}
-
-.win-grid {
-  width: 12px;
-  height: 12px;
-  display: grid;
-  grid-template: 1fr 1fr / 1fr 1fr;
-  gap: 1.5px;
-}
-.win-grid i { background: currentColor; border-radius: 0.5px; }
-
-/* Hero */
-.hero {
-  position: relative;
-  padding: 88px 0 76px;
-  border-bottom: 1px solid var(--border);
-}
-
-.hero-layout {
-  display: grid;
-  grid-template-columns: 1.25fr 0.75fr;
-  align-items: center;
-  gap: 48px;
-}
 
 .pill {
   display: inline-flex;
@@ -310,25 +195,28 @@ header {
 .hero-cta {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   flex-wrap: wrap;
+  margin-top: 4px;
 }
 
 /* Spinning SOL Emblem */
 .sol-stage {
   position: relative;
-  width: 240px;
-  height: 240px;
+  width: 300px;
+  height: 300px;
   margin-inline: auto;
   display: grid;
   place-items: center;
+  overflow: visible;
+  flex-shrink: 0;
 }
 
 .sol-aura {
   position: absolute;
   inset: 14px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(230, 57, 70, 0.18), rgba(45, 138, 80, 0.18) 55%, transparent 72%);
+  background: radial-gradient(circle, rgba(230, 57, 70, 0.22) 0%, rgba(45, 138, 80, 0.16) 50%, transparent 72%);
   filter: blur(18px);
   animation: breathe 4.2s ease-in-out infinite;
 }
@@ -346,8 +234,8 @@ header {
 
 .sol-core {
   position: relative;
-  width: 172px;
-  height: 172px;
+  width: 210px;
+  height: 210px;
   border-radius: 50%;
   background: radial-gradient(circle at 30% 25%, #0f1e14, #060d08 75%);
   border: 1px solid rgba(255, 255, 255, 0.1);
@@ -357,23 +245,26 @@ header {
 }
 
 .sol-glyph {
-  width: 78px;
-  height: 78px;
+  width: 96px;
+  height: 96px;
   animation: spin-sol 11s linear infinite;
   filter: drop-shadow(0 0 16px rgba(230, 57, 70, 0.3));
 }
 
 .sol-tag {
   position: absolute;
-  bottom: -10px;
-  padding: 3px 10px;
+  bottom: -20px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  padding: 4px 14px;
   border-radius: 999px;
   background: var(--surface-2);
-  border: 1px solid var(--border-purple);
+  border: 1px solid rgba(45,138,80,0.4);
   font-family: var(--font-mono);
   font-size: 10px;
   color: var(--muted);
-  letter-spacing: 0.03em;
+  letter-spacing: 0.04em;
 }
 
 @keyframes spin-sol {
@@ -384,6 +275,11 @@ header {
 @keyframes spin-orbit {
   from { transform: rotate(360deg); }
   to { transform: rotate(0deg); }
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
 }
 
 @keyframes breathe {
@@ -821,9 +717,10 @@ footer {
 }
 
 @media (max-width: 820px) {
-  .hero-layout { grid-template-columns: 1fr; text-align: center; }
+  .hero-layout { grid-template-columns: 1fr; text-align: center; gap: 40px; }
   .hero-lead { margin-inline: auto; }
   .hero-cta { justify-content: center; }
+  .hero-layout > div:first-child { text-align: center; }
   .sol-stage { width: 190px; height: 190px; }
   .sol-core { width: 136px; height: 136px; }
   .sol-glyph { width: 62px; height: 62px; }
@@ -1237,11 +1134,174 @@ footer {
   display: block;
 }
 
+/* ── Static Christmas accent flakes ────────────────────────────── */
+.xmas-accent {
+  position: absolute;
+  pointer-events: none;
+  color: rgba(232, 244, 248, 0.28);
+  font-size: 12px;
+  user-select: none;
+}
+.xmas-accent.a1 { top: 18px;  left:  -24px; font-size: 10px; }
+.xmas-accent.a2 { top: -20px; right: -10px; font-size: 9px;  color: rgba(245,200,66,0.3); }
+.xmas-accent.a3 { bottom: 20px; left: -28px; font-size: 11px; }
+.xmas-accent.a4 { bottom: -10px; right: -18px; font-size: 9px; }
+
+/* ── Core buttons ───────────────────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 18px;
+  height: 40px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: rgba(255,255,255,0.04);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text);
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.2s var(--ease), border-color 0.2s var(--ease),
+              color 0.2s var(--ease), box-shadow 0.2s var(--ease),
+              transform 0.2s var(--ease);
+  white-space: nowrap;
+}
+.btn:hover {
+  background: rgba(255,255,255,0.08);
+  border-color: rgba(255,255,255,0.18);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 28px -10px rgba(45, 138, 80, 0.35);
+}
+.btn.primary {
+  background: var(--mint);
+  color: #fff;
+  border-color: var(--mint);
+  font-weight: 600;
+}
+.btn.primary:hover {
+  background: #d02030;
+  border-color: #d02030;
+  box-shadow: 0 10px 30px -8px rgba(230, 57, 70, 0.5);
+}
+.btn.sm {
+  height: 32px;
+  padding: 0 13px;
+  font-size: 12px;
+  border-radius: 7px;
+}
+
+/* Win grid icon */
+.win-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+  width: 12px;
+  height: 12px;
+  flex-shrink: 0;
+}
+.win-grid i {
+  display: block;
+  background: currentColor;
+  border-radius: 1px;
+}
+
+.gh-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  transition: color 0.2s var(--ease), border-color 0.2s var(--ease);
+}
+.gh-link:hover { color: var(--text); border-color: rgba(255,255,255,0.2); }
+
+/* ── Discord button ────────────────────────────────────────────── */
+.discord-btn {
+  border-color: rgba(88, 101, 242, 0.45);
+  color: #8b97f5;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.discord-btn:hover {
+  background: rgba(88, 101, 242, 0.12);
+  border-color: rgba(88, 101, 242, 0.7);
+  color: #a5aeff;
+  box-shadow: 0 8px 24px -8px rgba(88, 101, 242, 0.3);
+}
+
+/* ── Christmas star topper ──────────────────────────────────────── */
+.xmas-hat-wrap {
+  position: absolute;
+  top: -24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 20;
+  pointer-events: none;
+  animation: star-pulse 2.6s ease-in-out infinite;
+}
+.xmas-hat {
+  width: 32px;
+  height: auto;
+  display: block;
+}
+@keyframes star-pulse {
+  0%,100% { filter: drop-shadow(0 0 5px rgba(245,200,66,0.5));  transform: translateX(-50%) scale(1); }
+  50%      { filter: drop-shadow(0 0 12px rgba(245,200,66,0.95)); transform: translateX(-50%) scale(1.1); }
+}
+
+/* ── Christmas orbital ring ─────────────────────────────────────── */
+.xmas-ring {
+  position: absolute;
+  inset: -26px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.05);
+  animation: spin-slow 40s linear infinite reverse;
+  pointer-events: none;
+}
+/* Four snowflake nodes on the ring using a trick with box-shadow dots */
+.xmas-ring::before,
+.xmas-ring::after {
+  content: "❄";
+  position: absolute;
+  font-size: 10px;
+  color: rgba(232, 244, 248, 0.45);
+  line-height: 1;
+}
+.xmas-ring::before { top: 4px;   left: 50%; transform: translateX(-50%); }
+.xmas-ring::after  { bottom: 4px; left: 50%; transform: translateX(-50%); }
+/* Second ring — green, counter-rotating, slightly smaller */
+.xmas-ring2 {
+  position: absolute;
+  inset: -10px;
+  border-radius: 50%;
+  border: 1px dashed rgba(45,138,80,0.2);
+  animation: spin-slow 24s linear infinite;
+  pointer-events: none;
+}
+.xmas-ring2::before {
+  content: "✦";
+  position: absolute;
+  font-size: 9px;
+  color: rgba(245,200,66,0.4);
+  right: 2px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
 /* ── Christmas Snow ─────────────────────────────────────────────── */
 @keyframes snowfall {
-  0% { transform: translateY(-10px) translateX(0) rotate(0deg); opacity: 0.9; }
-  50% { transform: translateY(50vh) translateX(30px) rotate(180deg); opacity: 0.7; }
-  100% { transform: translateY(100vh) translateX(-20px) rotate(360deg); opacity: 0; }
+  0%   { transform: translateY(-10px) translateX(0px)  rotate(0deg);   opacity: 0.8; }
+  25%  { transform: translateY(25vh)  translateX(18px)  rotate(90deg); }
+  50%  { transform: translateY(50vh)  translateX(-12px) rotate(200deg); opacity: 0.6; }
+  75%  { transform: translateY(75vh)  translateX(22px)  rotate(280deg); }
+  100% { transform: translateY(102vh) translateX(-8px)  rotate(360deg); opacity: 0; }
 }
 
 .snowflake {
@@ -1357,9 +1417,8 @@ footer {
       <path d="M18 44H76L86 57H28L18 44Z" fill="url(#wBar2)"/>
       <path d="M24 68H82L72 81H14L24 68Z" fill="url(#wBar3)"/>
     </svg>
-    <h1 class="welcome-title">🎄 merry christmas <span class="grad-text">from solcord</span></h1>
-    <p class="welcome-sub">click anywhere to continue</p>
-    <p class="welcome-hint">enables the background track · happy holidays</p>
+    <h1 class="welcome-title">❄ <span class="grad-text">solcord</span></h1>
+    <p class="welcome-sub" style="font-size:13px;letter-spacing:0.06em">merry christmas — click anywhere</p>
   </div>
 </div>
 
@@ -1381,14 +1440,10 @@ footer {
       <a href="#faq">faq</a>
     </div>
     <div class="nav-right">
-      <button class="audio-pill" id="audio-toggle" type="button" aria-pressed="false" title="toggle background track">
-        <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
-        <span id="audio-label">play song</span>
-      </button>
       <a class="gh-link" href="https://github.com/avyxl/SolCord" target="_blank" rel="noopener noreferrer" aria-label="github">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .8A11.2 11.2 0 0 0 8.5 22.6c.6.1.8-.2.8-.5v-2.2c-3.3.7-4-1.4-4-1.4-.5-1.3-1.2-1.6-1.2-1.6-1.1-.7.1-.7.1-.7 1.1.1 1.7 1.2 1.7 1.2 1 1.7 2.6 1.2 3.3.9.1-.8.4-1.2.7-1.5-2.6-.3-5.4-1.3-5.4-5.8 0-1.3.5-2.3 1.2-3.2-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2A11 11 0 0 1 12 5.5c1 0 2 .1 2.9.4 2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.9 1.2 1.9 1.2 3.2 0 4.5-2.8 5.5-5.5 5.8.4.4.8 1.1.8 2.2v3.1c0 .3.2.6.8.5A11.2 11.2 0 0 0 12 .8Z"/></svg>
       </a>
-      <a class="btn primary sm download-link-windows" href="https://drive.google.com/uc?export=download&amp;id=1--N_De5mFiRIDO32GguJTNRI7yZZPfI6">
+      <a class="btn primary sm download-link-windows" href="https://drive.google.com/uc?export=download&amp;id=1fT_twESKGv6GjNC2fQ8_q3H_1hrRNEVG">
         <span class="win-grid" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
         windows
       </a>
@@ -1403,29 +1458,35 @@ footer {
       <div>
         <a class="pill hero-anim" href="#updates">
           <span class="pill-dot"></span>
-          <span>🎁 merry christmas · v3.0.6 · 650+ plugins</span>
+          <span>❄ v3.1.0 — merry christmas from solcord</span>
         </a>
         <h1 class="hero-anim d1">
           discord,<br>
-          <span class="grad-text">gifted your way.</span>
+          <span class="grad-text">the way it should've been.</span>
         </h1>
-        <p class="hero-lead hero-anim d2">🎅 'tis the season to mod discord — 650+ plugins, signed auto-updates, and lazy-loaded workspaces wrapped up and delivered to your desktop.</p>
+        <p class="hero-lead hero-anim d2">discord, but actually good. 650+ community plugins, a clean installer, and workspaces that don't make you wait. wrapped up for the holidays. ❄</p>
         <div class="hero-cta hero-anim d3">
-          <a class="btn primary download-link-windows" href="https://drive.google.com/uc?export=download&amp;id=1--N_De5mFiRIDO32GguJTNRI7yZZPfI6">
+          <a class="btn primary download-link-windows" href="https://drive.google.com/uc?export=download&amp;id=1fT_twESKGv6GjNC2fQ8_q3H_1hrRNEVG">
             <span class="win-grid" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-            windows v3.0.6
+            windows v3.1.0
           </a>
           <a class="btn download-link-linux" href="https://drive.google.com/uc?export=download&amp;id=1cTZyj25Kwfyf3iHnPdgfytJXaO6FsSGg" style="border-color:var(--border-mint);color:var(--mint);">
             <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"/></svg>
-            linux v3.0.6
+            linux v3.1.0
           </a>
-          <a class="btn" href="https://discord.gg/solcord" target="_blank" rel="noopener noreferrer">discord</a>
+          <a class="btn discord-btn" href="https://discord.gg/solcord" target="_blank" rel="noopener noreferrer">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.3 4.4A19.1 19.1 0 0 0 15.6 3c-.2.4-.5.9-.6 1.3a17.7 17.7 0 0 0-5.3 0A13 13 0 0 0 9 3 19.3 19.3 0 0 0 4.3 4.4C.6 10 -.4 15.4.1 20.8a19.4 19.4 0 0 0 5.9 3c.5-.6.9-1.3 1.3-2a12.5 12.5 0 0 1-2-.9l.5-.4a13.8 13.8 0 0 0 11.8 0l.5.4a12.5 12.5 0 0 1-2 1c.4.7.8 1.4 1.3 2a19.3 19.3 0 0 0 5.9-3c.6-6.2-.9-11.6-3.9-16.4ZM8.1 17.4c-1.1 0-2.1-1-2.1-2.3s.9-2.3 2.1-2.3c1.2 0 2.1 1 2.1 2.3s-.9 2.3-2.1 2.3Zm7.8 0c-1.1 0-2.1-1-2.1-2.3s.9-2.3 2.1-2.3c1.2 0 2.1 1 2.1 2.3s-.9 2.3-2.1 2.3Z"/></svg>
+            join the community
+          </a>
         </div>
       </div>
 
       <div class="sol-stage hero-anim d2" aria-hidden="true">
         <div class="sol-aura"></div>
         <div class="sol-orbit"></div>
+        <!-- Christmas snowflake rings -->
+        <div class="xmas-ring"></div>
+        <div class="xmas-ring2"></div>
         <div class="sol-core">
           <svg class="sol-glyph" width="78" height="78" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
             <defs>
@@ -1447,7 +1508,8 @@ footer {
             <path d="M24 68H82L72 81H14L24 68Z" fill="url(#solBar3)"/>
           </svg>
         </div>
-        <span class="sol-tag">❄ v3.0.6 · merry christmas</span>
+        <span class="sol-tag">❄ v3.1.0 · merry christmas</span>
+
       </div>
     </div>
   </section>
@@ -1460,7 +1522,7 @@ footer {
         <span class="live-time" id="online-caption"></span>
       </div>
       <div class="telemetry-stats">
-        <b>v3.0.6</b> · 650+ plugins · signed auto-updates · windows &amp; linux
+        <b>v3.1.0</b> · 650+ plugins · windows &amp; linux · ❄ happy holidays
       </div>
     </div>
   </div>
@@ -1469,7 +1531,7 @@ footer {
     <div class="wrap">
       <div class="section-label reveal">
         <span><span>01</span> / features</span>
-        <span class="sub-mono">650+ modules · +144 in 3.0</span>
+        <span class="sub-mono">650+ modules — no filler, all hits</span>
       </div>
       <div class="bento reveal">
         <article class="card mint-tone c-2">
@@ -1483,22 +1545,18 @@ footer {
 
         <article class="card purple-tone c-2">
           <div>
-            <span class="card-kicker">auto-updater</span>
-            <h2>signed releases</h2>
-            <p>checks every 15m and verifies release signatures &amp; checksums before patching.</p>
+            <span class="card-kicker">community</span>
+            <h2>built by the scene</h2>
+            <p>every plugin comes from people who actually use discord. no corporate bloat, no filler — just stuff that hits.</p>
           </div>
-          <div class="badge-row">
-            <img src="data:image/webp;base64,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" alt="owner" title="owner">
-            <img src="data:image/webp;base64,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" alt="dev" title="dev">
-            <img src="data:image/webp;base64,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" alt="contrib" title="contrib">
-          </div>
+          <div class="big-num" style="font-size:clamp(16px,2vw,22px);margin-top:16px;line-height:1.3">for us,<br>by us.</div>
         </article>
 
         <article class="card dual-tone c-2">
           <div>
             <span class="card-kicker">performance</span>
-            <h2>lazy workspaces</h2>
-            <p>lighter startup js, paginated catalog, and cached logos &amp; avatars.</p>
+            <h2>zero startup bloat</h2>
+            <p>discord loads fast and stays fast. paginated catalog, cached avatars, lighter js — the stuff that should've shipped by default.</p>
           </div>
           <div class="swatch-bar">
             <span class="swatch" style="background:var(--mint)"></span>
@@ -1509,16 +1567,16 @@ footer {
         <article class="card dual-tone c-3">
           <div>
             <span class="card-kicker">windows installer</span>
-            <h2>purple &amp; mint redesign</h2>
-            <p>built with Sora &amp; Manrope fonts, clean steps, repair, settings migration, backups, and uninstall.</p>
+            <h2>a proper installer</h2>
+            <p>repair, migrate settings, make a backup, uninstall cleanly — all the things the original was too lazy to include.</p>
           </div>
         </article>
 
         <article class="card mint-tone c-3">
           <div>
-            <span class="card-kicker">update manager</span>
-            <h2>signed release pipeline</h2>
-            <p>dedicated windows app for building, signing, and publishing future solcord updates.</p>
+            <span class="card-kicker">customisation</span>
+            <h2>your discord, your rules</h2>
+            <p>themes, tweaks, profile tools, and features vanilla discord would never ship. make it something you actually enjoy.</p>
           </div>
         </article>
       </div>
@@ -1548,10 +1606,10 @@ footer {
         <div class="os-panel active" id="os-panel-windows">
           <div class="install-top">
             <div>
-              <h2>install solcord 3.0.6 — windows</h2>
-              <p>install once to receive the new signed auto-updater. future updates arrive silently.</p>
+              <h2>install solcord 3.1.0 — windows</h2>
+              <p>install once. updates drop automatically — no babysitting, no fuss.</p>
             </div>
-            <a class="btn primary download-link-windows" href="https://drive.google.com/uc?export=download&amp;id=1--N_De5mFiRIDO32GguJTNRI7yZZPfI6">
+            <a class="btn primary download-link-windows" href="https://drive.google.com/uc?export=download&amp;id=1fT_twESKGv6GjNC2fQ8_q3H_1hrRNEVG">
               <span class="win-grid" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
               download for windows
             </a>
@@ -1579,7 +1637,7 @@ footer {
         <div class="os-panel" id="os-panel-linux">
           <div class="install-top">
             <div>
-              <h2>install solcord 3.0.6 — linux</h2>
+              <h2>install solcord 3.1.0 — linux</h2>
               <p>extract and run the installer script. the signed updater handles future releases.</p>
             </div>
             <a class="btn download-link-linux" href="https://drive.google.com/uc?export=download&amp;id=1cTZyj25Kwfyf3iHnPdgfytJXaO6FsSGg" style="border-color:var(--border-mint);color:var(--mint);background:rgba(20,241,149,0.08);">
@@ -1613,7 +1671,7 @@ footer {
     <div class="wrap">
       <div class="section-label reveal">
         <span><span>03</span> / changelog</span>
-        <span class="sub-mono">v3.0.6</span>
+        <span class="sub-mono">v3.1.0</span>
       </div>
       <div class="changelog-grid reveal">
         <div class="log-item">
@@ -1662,12 +1720,12 @@ footer {
 
       <div class="faq">
         <details>
-          <summary>how do automatic updates work in 3.0.6?</summary>
-          <p>install 3.0.6 once. solcord checks at startup and every 15 minutes, verifies release signatures and checksums, and applies updates on the next discord restart.</p>
+          <summary>how do automatic updates work in 3.1.0?</summary>
+          <p>install 3.1.0 once. solcord checks at startup and every 15 minutes, verifies release signatures and checksums, and applies updates on the next discord restart.</p>
         </details>
         <details>
           <summary>how many plugins are included?</summary>
-          <p>650+ plugins come bundled, including 144 new additions and Clipboard Expiry in 3.0.6.</p>
+          <p>650+ plugins come bundled, including 144 new additions and Clipboard Expiry in 3.1.0.</p>
         </details>
         <details id="profile-faq">
           <summary>who sees my custom profile?</summary>
@@ -1754,7 +1812,7 @@ footer {
 
 <footer>
   <div class="wrap footer-row">
-    <span>solcord 3.0.6 · avyxl · solcord.site · gpl-3.0-or-later</span>
+    <span>solcord 3.1.0 · avyxl · solcord.site · gpl-3.0-or-later</span>
     <div class="footer-links">
       <a href="https://github.com/avyxl/SolCord" target="_blank" rel="noopener noreferrer">github</a>
       <a href="https://discord.gg/solcord" target="_blank" rel="noopener noreferrer">discord</a>
@@ -1764,14 +1822,14 @@ footer {
   </div>
 </footer>
 
-<audio id="bg-audio" src="./my%20rib.mp3" loop preload="none"></audio>
+
 
 <script>
 (function(){
   'use strict';
 
   const SOLCORD_CONFIG = Object.freeze({
-    downloadUrlWindows: 'https://drive.google.com/uc?export=download&id=1--N_De5mFiRIDO32GguJTNRI7yZZPfI6',
+    downloadUrlWindows: 'https://drive.google.com/uc?export=download&id=1fT_twESKGv6GjNC2fQ8_q3H_1hrRNEVG',
     downloadUrlLinux: 'https://drive.google.com/uc?export=download&id=1cTZyj25Kwfyf3iHnPdgfytJXaO6FsSGg',
     statsUrl: 'https://solcord-presence.adammohamedali01.workers.dev/v1/stats',
     audioUrl: './my%20rib.mp3'
@@ -1785,38 +1843,7 @@ footer {
     link.href = SOLCORD_CONFIG.downloadUrlLinux;
   });
 
-  // Background song controller
-  const audioEl = document.getElementById('bg-audio');
-  const audioBtn = document.getElementById('audio-toggle');
-  const audioLabel = document.getElementById('audio-label');
-  audioEl.src = SOLCORD_CONFIG.audioUrl;
-  audioEl.volume = 0.28;
 
-  function syncAudioUI(playing) {
-    audioBtn.classList.toggle('playing', playing);
-    audioBtn.setAttribute('aria-pressed', String(playing));
-    audioLabel.textContent = playing ? 'playing' : 'play song';
-  }
-
-  function playSong() {
-    audioEl.play().catch(function(error) {
-      syncAudioUI(false);
-      if (error.name !== 'NotAllowedError' && error.name !== 'AbortError') {
-        audioLabel.textContent = 'rib.mp3 unavailable';
-      }
-    });
-  }
-
-  audioBtn.addEventListener('click', function() {
-    if (audioEl.paused) playSong();
-    else audioEl.pause();
-  });
-  audioEl.addEventListener('pause', function() { syncAudioUI(false); });
-  audioEl.addEventListener('play', function() { syncAudioUI(true); });
-  audioEl.addEventListener('error', function() {
-    syncAudioUI(false);
-    audioLabel.textContent = 'unavailable';
-  });
 
   // Welcome overlay — dismiss on first interaction (no autoplay)
   const welcomeOverlay = document.getElementById('welcome-overlay');
@@ -1942,32 +1969,32 @@ footer {
   window.addEventListener('hashchange', openHash);
   // ── Christmas Snowfall ────────────────────────────────────────────
   (function() {
-    var flakes = ['❄', '❅', '❆', '✦', '✧'];
-    var count = 28;
+    var flakes = ['❄', '❅', '❆', '·', '·', '•', '❄', '❅'];
+    var count = 48;
     for (var i = 0; i < count; i++) {
-      (function(i) {
+      (function(idx) {
         setTimeout(function() {
           var el = document.createElement('span');
           el.className = 'snowflake';
-          el.textContent = flakes[Math.floor(Math.random() * flakes.length)];
-          var size = 0.6 + Math.random() * 1.1;
-          var dur = 7 + Math.random() * 12;
-          var delay = Math.random() * 15;
+          var sym = flakes[Math.floor(Math.random() * flakes.length)];
+          el.textContent = sym;
+          var size = sym === '·' || sym === '•' ? 0.5 + Math.random() * 0.6 : 0.5 + Math.random() * 1.3;
+          var dur = 8 + Math.random() * 14;
+          var delay = Math.random() * 20;
           el.style.left = (Math.random() * 100) + 'vw';
           el.style.fontSize = size + 'em';
           el.style.animationDuration = dur + 's';
           el.style.animationDelay = delay + 's';
-          el.style.opacity = (0.4 + Math.random() * 0.5).toString();
+          el.style.opacity = (0.25 + Math.random() * 0.55).toString();
           document.body.appendChild(el);
-          // recycle
           function recycle() {
             el.style.left = (Math.random() * 100) + 'vw';
-            el.style.animationDuration = (7 + Math.random() * 12) + 's';
+            el.style.animationDuration = (8 + Math.random() * 14) + 's';
             el.style.animationDelay = '0s';
-            setTimeout(recycle, (parseFloat(el.style.animationDuration) * 1000));
+            setTimeout(recycle, parseFloat(el.style.animationDuration) * 1000);
           }
           setTimeout(recycle, (dur + delay) * 1000);
-        }, i * 180);
+        }, idx * 120);
       })(i);
     }
   })();
